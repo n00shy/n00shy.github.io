@@ -1,4 +1,4 @@
-# Abdullah Ahmed — DevOps Engineer Portfolio
+# Abdullah Ahmed — Junior DevOps Engineer Portfolio
 
 > A modern personal portfolio showcasing hands-on DevOps, cloud-native, CI/CD, Kubernetes, containerization, security, and observability work.
 
@@ -34,6 +34,12 @@ My work is centered around turning application code into repeatable, secure, and
 
 ## 🚀 Featured Projects
 
+### 🏗️ FullCycle DevOps
+
+Terraform-managed AWS foundation (VPC, EKS, RDS) and a containerized Notes app. EKS deployment and CI/CD are in progress.
+
+Repository: https://github.com/n00shy/FullCycle-DevOps
+
 ### ☁️ CloudOps Dashboard
 
 A cloud-native application demonstrating the complete path from source code to a Kubernetes deployment.
@@ -45,7 +51,7 @@ A cloud-native application demonstrating the complete path from source code to a
 - Traefik ingress and service routing
 - ConfigMaps, Secrets, and persistent storage
 - Gitleaks secret detection
-- Trivy image vulnerability scanning
+- Trivy image vulnerability reports (non-blocking)
 - Deployment and rollout verification
 
 Repository: https://github.com/n00shy/cloudops-dashboard
@@ -58,13 +64,13 @@ Repository: https://github.com/n00shy/jenkins-pipline-with-docker-compose
 
 ### ☸️ Kubernetes CI/CD
 
-Kubernetes-focused delivery project covering container deployment, manifests, services, configuration, and CI/CD automation.
+Jenkins pipeline that builds images and updates Kubernetes Deployments, with manifests and Services.
 
 Repository: https://github.com/n00shy/k8s-pipline
 
 ### 📊 Docker Monitoring Stack
 
-Containerized monitoring environment using Prometheus and Grafana to demonstrate application and infrastructure observability.
+Containerized monitoring environment using Prometheus and Grafana with Node Exporter for host metrics.
 
 Repository: https://github.com/n00shy/devops-docker-monitoring
 
