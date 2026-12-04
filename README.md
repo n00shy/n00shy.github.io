@@ -60,7 +60,7 @@ Repository: https://github.com/n00shy/cloudops-dashboard
 
 Hands-on Jenkins pipeline demonstrating automated application build and container image workflows using Docker Compose and GitHub integration.
 
-Repository: https://github.com/n00shy/jenkins-pipline-with-docker-compose
+Repository: https://github.com/n00shy/FlowOps
 
 ### ☸️ Kubernetes CI/CD
 
