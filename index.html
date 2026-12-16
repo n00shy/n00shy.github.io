@@ -27,12 +27,36 @@
     @media(max-width:800px){.hero{grid-template-columns:1fr;gap:38px;min-height:unset;padding-top:65px}.profile-card{max-width:410px}.hero-copy{order:2}.about-grid,.contact-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){.wrap{width:min(100% - 30px,var(--max))}nav{height:64px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#0e182a;border-bottom:1px solid var(--line);padding:18px 22px 22px;flex-direction:column;align-items:stretch;gap:15px}.nav-links.open{display:flex}.nav-links a{display:block;padding:5px}.hero{padding-top:55px;padding-bottom:60px}.hero h1{font-size:clamp(2.65rem,13vw,4rem)}section{padding:68px 0}.projects-grid,.credentials,.skills-grid{grid-template-columns:1fr}.project{padding:20px}.profile-card{padding:20px}.avatar{width:240px;height:240px}.footer .wrap{display:block}.footer span{display:block;margin-top:7px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+    .site-controls{display:flex;align-items:center;gap:8px;margin-inline-start:auto;margin-inline-end:18px}
+    .control-btn{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);cursor:pointer;font-weight:700}
+    .control-btn:hover{border-color:var(--accent);color:var(--accent)}
+    [data-theme="light"]{--bg:#f4f7fb;--panel:#fff;--panel2:#edf2f8;--line:#d7e0eb;--text:#172338;--muted:#5e6d82;--accent:#1769d2;--mint:#087e62}
+    [data-theme="light"] .topbar{background:rgba(244,247,251,.92)}
+    [data-theme="light"] .profile-card{background:linear-gradient(145deg,#fff,#edf3fb);box-shadow:0 20px 55px #24364d14}
+    [data-theme="light"] .chip,[data-theme="light"] .tag{background:#f1f5fa;color:#42536a}
+    [data-theme="light"] .contact-form input,[data-theme="light"] .contact-form textarea{background:#f8fafd;color:var(--text)}
+    [data-theme="light"] .nav-links{background:var(--bg)}
+    [data-theme="light"] .nav-links a{color:var(--muted)}
+    html[dir="rtl"] body{font-family:"Cairo","DM Sans",sans-serif}
+    html[dir="rtl"] .eyebrow,html[dir="rtl"] .hero-note,html[dir="rtl"] .project-index,html[dir="rtl"] .meta,html[dir="rtl"] .tag,html[dir="rtl"] .chip,html[dir="rtl"] .status,html[dir="rtl"] .contact-item small{letter-spacing:0}
+    html[dir="rtl"] .project ul{padding-left:0;padding-right:19px}
+    html[dir="rtl"] .hero h1{letter-spacing:-.035em}
+    html[dir="rtl"] .actions{justify-content:flex-start}
+    @media(max-width:620px){.site-controls{margin-inline-start:auto;margin-inline-end:10px}.control-btn{width:36px;height:36px}.menu-toggle{font-size:.85rem}}
+
   </style>
 </head>
 <body>
 <header class="topbar">
   <nav class="wrap" aria-label="Main navigation">
     <a class="brand" href="#home">abdullah<span>.</span></a>
+    
+    <div class="site-controls" aria-label="Display preferences">
+      <button class="control-btn" id="language-toggle" type="button" aria-label="Switch language" title="Switch language">ع</button>
+      <button class="control-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><span id="theme-icon" aria-hidden="true">☀</span></button>
+    </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#credentials">Credentials</a></li><li><a class="nav-cta" href="#contact">Contact</a></li>
@@ -156,6 +180,138 @@
 </main>
 <footer class="footer"><div class="wrap"><span>© <span id="year"></span> Abdullah Ahmed</span><span>Built with HTML, CSS and JavaScript.</span></div></footer>
 <script>
+
+  const translations = {
+    ar: {
+      'nav[aria-label]':'التنقل الرئيسي',
+      '.menu-toggle':'القائمة',
+      '.nav-links a[href="#about"]':'نبذة عني',
+      '.nav-links a[href="#skills"]':'المهارات',
+      '.nav-links a[href="#projects"]':'المشاريع',
+      '.nav-links a[href="#credentials"]':'الشهادات',
+      '.nav-links a[href="#contact"]':'تواصل معي',
+      '.role':'مهندس DevOps مبتدئ',
+      '.profile-location':'مقيم في الإسماعيلية، مصر · متاح للفرص عن بُعد',
+      '.hero-copy .eyebrow':'مهندس DevOps مبتدئ',
+      '.hero h1':'أبني وأؤتمت <span>بنية تحتية موثوقة.</span>',
+      '.lead':'أنا عبد الله أحمد، مهندس DevOps مبتدئ أركز على Linux وAWS وTerraform وDocker وKubernetes وCI/CD. أعمل على مشاريع بنية تحتية عملية وأطور باستمرار طرق بناء التطبيقات وتسليمها وتشغيلها.',
+      '.actions .btn-primary':'استعرض المشاريع',
+      '.actions .btn-secondary':'تواصل معي',
+      '.hero-note':'متاح لوظائف DevOps وCloud وLinux / Systems للمستوى المبتدئ',
+      '#about .section-head .eyebrow':'01 / نبذة عني',
+      '#about .section-head h2':'تعلم عملي. بنية تحتية حقيقية.',
+      '#about .section-head p:last-child':'أركز على بناء بنية تحتية قابلة للتكرار، وأتمتة عمليات التسليم، وتعزيز خبرتي في Linux والحوسبة السحابية من خلال المشاريع التطبيقية.',
+      '#about .copy p:nth-child(1)':'أعمل في مجالات البنية التحتية ككود، والحاويات، وKubernetes، وCI/CD. تهدف مشاريعي إلى تطبيق سير عمل DevOps عملي: تجهيز البنية التحتية، وتجهيز التطبيقات في حاويات، وإدارة النشر، وإضافة أدوات الأمان والمراقبة.',
+      '#about .copy p:nth-child(2)':'أطور حالياً خبرتي في AWS وKubernetes من خلال مشروع FullCycle-DevOps، مع مواصلة بناء وتحسين مسارات الأتمتة في مستودعات أخرى.',
+      '.education strong':'بكالوريوس هندسة الحاسوب',
+      '.education span':'جامعة الزعيم الأزهري',
+      '.experience-item:nth-child(1) .meta':'خبرة عملية',
+      '.experience-item:nth-child(1) h3':'البنية التحتية ككود والسحابة',
+      '.experience-item:nth-child(1) p:last-child':'إنشاء إعدادات Terraform معيارية والتدرب على تصميم بنية AWS باستخدام VPC وEKS وIAM وRDS.',
+      '.experience-item:nth-child(2) .meta':'خبرة عملية',
+      '.experience-item:nth-child(2) h3':'الحاويات والتنسيق',
+      '.experience-item:nth-child(2) p:last-child':'تجهيز التطبيقات باستخدام Docker ونشر أحمال العمل عبر Kubernetes manifests وK3s.',
+      '.experience-item:nth-child(3) .meta':'خبرة عملية',
+      '.experience-item:nth-child(3) h3':'CI/CD وDevSecOps',
+      '.experience-item:nth-child(3) p:last-child':'إنشاء مسارات Jenkins وGitHub Actions مع فحص الحاويات واكتشاف الأسرار.',
+      '#skills .section-head .eyebrow':'02 / المهارات',
+      '#skills .section-head h2':'الأدوات والتقنيات',
+      '#skills .section-head p:last-child':'التقنيات المستخدمة في المختبرات والمشاريع المنشورة.',
+      '#projects .section-head .eyebrow':'03 / أعمال مختارة',
+      '#projects .section-head h2':'المشاريع',
+      '#projects .section-head p:last-child':'مشاريع عملية توضح أتمتة البنية التحتية وتسليم التطبيقات وتشغيلها. يتم توضيح حالة كل مشروع كمنفذ أو قيد التطوير عند الحاجة.',
+      '#projects .project:nth-child(1) .project-link':'عرض المستودع ↗',
+      '#projects .project:nth-child(1) h3':'FullCycle-DevOps',
+      '#projects .project:nth-child(1) > p':'مشروع متكامل لتطبيق ثلاثي الطبقات وبنية AWS، تم تجهيزها باستخدام Terraform ونشرها على مجموعة Amazon EKS مُدارة. يستخدم التطبيق React للواجهة وSpring Boot للخلفية وقاعدة بيانات PostgreSQL.',
+      '#projects .project:nth-child(1) ul':'<li>تجهيز شبكات AWS وEKS وIAM وRDS باستخدام Terraform بوحدات معيارية.</li><li>بناء التطبيق واختباره محلياً باستخدام Docker Compose.</li><li>نشر الواجهة والخلفية على EKS باستخدام Kubernetes Deployments وServices وConfigMaps وSecrets وموارد Ingress/Load Balancer.</li><li>تشخيص وإصلاح مشاكل إعدادات النشر، بما فيها عدم تطابق إعدادات قاعدة البيانات وConfigMap، ومعالجة اعتماديات AWS Load Balancer أثناء تنظيف البنية التحتية.</li><li>أتمتة CI/CD وGitOps باستخدام Argo CD والمراقبة مراحل مخطط تنفيذها لاحقاً.</li>',
+      '#projects .project:nth-child(2) .project-link':'عرض المستودع ↗',
+      '#projects .project:nth-child(2) h3':'FlowOps',
+      '#projects .project:nth-child(2) > p':'مسار تسليم مبني على Jenkins لتطبيق يعمل داخل حاويات، يجمع بين مراحل البناء والنشر وفحص الأمان وخدمات المراقبة.',
+      '#projects .project:nth-child(2) ul':'<li>مراحل Pipeline تشمل checkout وbuild وscan وpush وdeploy.</li><li>اكتشاف الأسرار باستخدام Gitleaks وفحص الصور باستخدام Trivy.</li><li>نشر صور Docker على Docker Hub وإجراء فحوصات الصحة.</li><li>تشغيل Prometheus وGrafana وcAdvisor عبر Docker Compose.</li>',
+      '#projects .project:nth-child(3) .project-link':'الوحدات ↗',
+      '#projects .project:nth-child(3) h3':'Terraform Infrastructure',
+      '#projects .project:nth-child(3) > p':'مجموعة من وحدات Terraform القابلة لإعادة الاستخدام وإدارة البيئات باستخدام Workspaces لتجهيز البنية التحتية السحابية على Civo.',
+      '#projects .project:nth-child(3) ul':'<li>وحدات قابلة لإعادة الاستخدام للشبكات والجدار الناري والحوسبة.</li><li>فصل بيئتي dev وprod باستخدام Workspaces.</li><li>تخزين الحالة عن بُعد المتوافق مع S3 على Civo Object Store.</li><li>التحقق والتخطيط عبر GitHub Actions.</li>',
+      '#projects .project:nth-child(4) .project-link':'عرض المستودع ↗',
+      '#projects .project:nth-child(4) h3':'CloudOps Dashboard',
+      '#projects .project:nth-child(4) > p':'تطبيق لوحة تحكم يعمل داخل حاويات، مع موارد نشر Kubernetes وسير عمل آلي لنشر الصور.',
+      '#projects .project:nth-child(4) ul':'<li>واجهة React وخلفية Spring Boot وقاعدة PostgreSQL.</li><li>Kubernetes Deployments وServices وConfigMap وIngress.</li><li>مسار GitHub Actions لنشر صور Docker.</li><li>تنظيم أحمال التطبيق داخل Namespace مخصص.</li>',
+      '#credentials .section-head .eyebrow':'04 / الاعتمادات',
+      '#credentials .section-head h2':'الشهادات والتدريب',
+      '#credentials .section-head p:last-child':'الشهادات المكتملة منفصلة عن التدريب والتحضير للامتحانات.',
+      '#credentials .credential:nth-child(1) h3':'AWS Certified Cloud Practitioner',
+      '#credentials .credential:nth-child(1) p':'Amazon Web Services · CLF-C02',
+      '#credentials .credential:nth-child(1) .status':'معتمد · <a href="https://www.credly.com/badges/25ea1a29-66c0-4a17-a1cc-751595f511ff/public_url" target="_blank" rel="noopener noreferrer">التحقق من الشهادة ↗</a>',
+      '#credentials .credential:nth-child(2) h3':'Terraform — Managing Infrastructure as Code',
+      '#credentials .credential:nth-child(2) p':'Coursera · Packt',
+      '#credentials .credential:nth-child(2) .status':'مكتمل · <a href="https://www.coursera.org/verify/HEOMAR0OAUYA" target="_blank" rel="noopener noreferrer">التحقق من الشهادة ↗</a>',
+      '#credentials .credential:nth-child(3) h3':'DevOps Automation, Monitoring & GitOps',
+      '#credentials .credential:nth-child(3) p':'Coursera · Packt',
+      '#credentials .credential:nth-child(3) .status':'مكتمل · <a href="https://www.coursera.org/verify/RSEEKT3QU90I" target="_blank" rel="noopener noreferrer">التحقق من الشهادة ↗</a>',
+      '#credentials .credential:nth-child(4) h3':'Linux System Administration',
+      '#credentials .credential:nth-child(4) p':'KodeKloud · التحضير لشهادة LFCS',
+      '#credentials .credential:nth-child(4) .status':'تدريب / تحضير للامتحان',
+      '#contact .section-head .eyebrow':'05 / التواصل',
+      '#contact .section-head h2':'لنتواصل',
+      '#contact .section-head p:last-child':'متاح لفرص DevOps وCloud وLinux / Systems للمستوى المبتدئ، بما في ذلك الوظائف عن بُعد.',
+      '.contact-form label[for="name"]':'اسمك',
+      '.contact-form label[for="email"]':'بريدك الإلكتروني',
+      '.contact-form label[for="message"]':'الرسالة',
+      '#name':'الاسم',
+      '#email':'you@example.com',
+      '#message':'كيف يمكنني مساعدتك؟',
+      '.contact-form button':'فتح مسودة بريد إلكتروني ↗',
+      '#form-note':'هذا النموذج يفتح تطبيق البريد الافتراضي لديك مع رسالة جاهزة. لا يرسل الموقع الرسائل ولا يخزنها.',
+      '.footer .wrap span:last-child':'تم التطوير باستخدام HTML وCSS وJavaScript.'
+    },
+    en: {}
+  };
+  const originalTexts = new Map();
+  function setLanguage(lang) {
+    const isArabic = lang === 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+    document.body.dataset.language = lang;
+    document.getElementById('language-toggle').textContent = isArabic ? 'EN' : 'ع';
+    document.getElementById('language-toggle').setAttribute('aria-label', isArabic ? 'Switch to English' : 'التبديل إلى العربية');
+    document.querySelectorAll('.nav-links a').forEach((a, i) => {
+      const en = ['About','Skills','Projects','Credentials','Contact'];
+      const ar = ['نبذة عني','المهارات','المشاريع','الشهادات','تواصل معي'];
+      a.textContent = isArabic ? ar[i] : en[i];
+    });
+    const dict = translations.ar;
+    Object.entries(dict).forEach(([selector, value]) => {
+      const nodes = document.querySelectorAll(selector);
+      nodes.forEach(node => {
+        if (!originalTexts.has(node)) originalTexts.set(node, node.innerHTML);
+        if (isArabic) node.innerHTML = value;
+        else node.innerHTML = originalTexts.get(node);
+      });
+    });
+    document.querySelector('.menu-toggle').textContent = isArabic ? 'القائمة' : 'Menu';
+    document.querySelector('nav').setAttribute('aria-label', isArabic ? 'التنقل الرئيسي' : 'Main navigation');
+    document.getElementById('form-note').textContent = isArabic
+      ? 'هذا النموذج يفتح تطبيق البريد الافتراضي لديك مع رسالة جاهزة. لا يرسل الموقع الرسائل ولا يخزنها.'
+      : originalTexts.get(document.getElementById('form-note'));
+    localStorage.setItem('portfolio-language', lang);
+  }
+  const themeButton = document.getElementById('theme-toggle');
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀' : '☾';
+    themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.title = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    localStorage.setItem('portfolio-theme', theme);
+  }
+  document.getElementById('language-toggle').addEventListener('click', () => {
+    setLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  });
+  themeButton.addEventListener('click', () => {
+    setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  });
+  setLanguage(localStorage.getItem('portfolio-language') || 'en');
+  setTheme(localStorage.getItem('portfolio-theme') || 'dark');
+
   const menuButton = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
   menuButton.addEventListener('click', () => {
