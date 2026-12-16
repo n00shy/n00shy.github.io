@@ -312,7 +312,7 @@
     document.getElementById('form-note').textContent = isArabic
       ? 'هذا النموذج يفتح تطبيق البريد الافتراضي لديك مع رسالة جاهزة. لا يرسل الموقع الرسائل ولا يخزنها.'
       : originalTexts.get(document.getElementById('form-note'));
-    localStorage.setItem('portfolio-language', lang);
+    try { localStorage.setItem('portfolio-language', lang); } catch (error) { /* Storage may be unavailable; language switching still works. */ }
   }
   const themeButton = document.getElementById('theme-toggle');
   function setTheme(theme) {
@@ -320,16 +320,23 @@
     document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀' : '☾';
     themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     themeButton.title = theme === 'dark' ? 'Light mode' : 'Dark mode';
-    localStorage.setItem('portfolio-theme', theme);
+    try { localStorage.setItem('portfolio-theme', theme); } catch (error) { /* Theme switching still works without storage. */ }
   }
-  document.getElementById('language-toggle').addEventListener('click', () => {
-    setLanguage(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+  document.getElementById('language-toggle').addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    const nextLanguage = document.documentElement.lang === 'ar' ? 'en' : 'ar';
+    setLanguage(nextLanguage);
   });
   themeButton.addEventListener('click', () => {
     setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
   });
-  setLanguage(localStorage.getItem('portfolio-language') || 'en');
-  setTheme(localStorage.getItem('portfolio-theme') || 'dark');
+  function readPreference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; }
+    catch (error) { return fallback; }
+  }
+  setLanguage(readPreference('portfolio-language', 'en'));
+  setTheme(readPreference('portfolio-theme', 'dark'));
 
   const menuButton = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
