@@ -217,6 +217,19 @@
       '#skills .section-head .eyebrow':'02 / المهارات',
       '#skills .section-head h2':'الأدوات والتقنيات',
       '#skills .section-head p:last-child':'التقنيات المستخدمة في المختبرات والمشاريع المنشورة.',
+      '#skills .skill-group:nth-child(1) h3':'الحوسبة السحابية',
+      '#skills .skill-group:nth-child(2) h3':'البنية التحتية ككود',
+      '#skills .skill-group:nth-child(3) h3':'الحاويات',
+      '#skills .skill-group:nth-child(4) h3':'تنسيق الحاويات',
+      '#skills .skill-group:nth-child(5) h3':'التكامل والتسليم المستمران',
+      '#skills .skill-group:nth-child(6) h3':'أمن DevOps والمراقبة',
+      '#skills .skill-group:nth-child(7) h3':'Linux والشبكات',
+      '#skills .skill-group:nth-child(8) h3':'قواعد البيانات',
+      '#skills .skill-group:nth-child(9) h3':'البرمجة النصية وإدارة الإصدارات',
+      '#projects .project:nth-child(1) .project-index':'01 / البنية التحتية السحابية',
+      '#projects .project:nth-child(2) .project-index':'02 / CI/CD وDevSecOps',
+      '#projects .project:nth-child(3) .project-index':'03 / البنية التحتية ككود',
+      '#projects .project:nth-child(4) .project-index':'04 / Kubernetes',
       '#projects .section-head .eyebrow':'03 / أعمال مختارة',
       '#projects .section-head h2':'المشاريع',
       '#projects .section-head p:last-child':'مشاريع عملية توضح أتمتة البنية التحتية وتسليم التطبيقات وتشغيلها. يتم توضيح حالة كل مشروع كمنفذ أو قيد التطوير عند الحاجة.',
@@ -290,6 +303,9 @@
     });
     document.querySelector('.menu-toggle').textContent = isArabic ? 'القائمة' : 'Menu';
     document.querySelector('nav').setAttribute('aria-label', isArabic ? 'التنقل الرئيسي' : 'Main navigation');
+    document.getElementById('name').placeholder = isArabic ? 'الاسم' : 'Name';
+    document.getElementById('email').placeholder = 'you@example.com';
+    document.getElementById('message').placeholder = isArabic ? 'كيف يمكنني مساعدتك؟' : 'How can I help?';
     document.getElementById('form-note').textContent = isArabic
       ? 'هذا النموذج يفتح تطبيق البريد الافتراضي لديك مع رسالة جاهزة. لا يرسل الموقع الرسائل ولا يخزنها.'
       : originalTexts.get(document.getElementById('form-note'));
