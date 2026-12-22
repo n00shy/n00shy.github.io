@@ -118,25 +118,25 @@
     <div class="section-head"><p class="eyebrow">03 / Selected work</p><h2>Projects</h2><p>Hands-on projects demonstrating infrastructure automation, application delivery and operations. Project status is described as implemented or in progress where relevant.</p></div>
     <div class="projects-grid">
       <article class="project">
-        <div class="project-top"><span class="project-index">01 / CLOUD INFRASTRUCTURE</span><a class="project-link" href="https://github.com/n00shy/FullCycle-DevOps" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
+        <div class="project-top"><span class="project-index">01 / SECURE DELIVERY ON AWS</span><a class="project-link" href="https://github.com/n00shy/secret-portal" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
+        <h3>secret-portal</h3>
+        <p>A portal for passing short-lived secrets between employees. Tokens are encrypted in Redis, expire after 24 hours and are deleted the moment they are opened. Deployed to AWS with Terraform and GitHub Actions.</p>
+        <ul><li>FastAPI backend and React/TypeScript frontend; admin sign-in with password plus TOTP.</li><li>CI with tests, Gitleaks and a Trivy gate, publishing multi-arch images to GHCR.</li><li>Terraform applied from GitHub Actions using OIDC roles, with manual approval for production.</li><li>Runs on a single EC2 Graviton node with k3s, Traefik and Let's Encrypt TLS, default-deny NetworkPolicy, secrets in SSM Parameter Store, daily EBS snapshots and no SSH.</li><li>Prometheus and Grafana monitoring is the planned next phase.</li></ul>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">k3s</span><span class="tag">GitHub Actions</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="project-index">02 / CLOUD INFRASTRUCTURE</span><a class="project-link" href="https://github.com/n00shy/FullCycle-DevOps" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
         <h3>FullCycle-DevOps</h3>
         <p>An end-to-end three-tier application and AWS infrastructure project, provisioned with Terraform and deployed to an Amazon EKS managed Kubernetes cluster. The application uses a React frontend, Spring Boot backend and PostgreSQL database.</p>
         <ul><li>Provisioned AWS networking, EKS, IAM and RDS using modular Terraform.</li><li>Built and tested the application locally with Docker Compose.</li><li>Deployed the frontend and backend to EKS using Kubernetes Deployments, Services, ConfigMaps, Secrets and ingress/load-balancer resources.</li><li>Diagnosed and fixed deployment configuration issues, including database/ConfigMap mismatches, and handled AWS load-balancer dependencies during infrastructure cleanup.</li><li>CI/CD automation, GitOps with Argo CD and monitoring are planned next phases.</li></ul>
         <div class="tags"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">EKS</span><span class="tag">Docker Compose</span><span class="tag">Kubernetes</span><span class="tag">PostgreSQL</span></div>
       </article>
       <article class="project">
-        <div class="project-top"><span class="project-index">02 / CI/CD & DEVSECOPS</span><a class="project-link" href="https://github.com/n00shy/FlowOps" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
+        <div class="project-top"><span class="project-index">03 / CI/CD & DEVSECOPS</span><a class="project-link" href="https://github.com/n00shy/FlowOps" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
         <h3>FlowOps</h3>
         <p>A Jenkins-based delivery workflow for a containerized application, combining build and deployment stages with security scanning and monitoring services.</p>
         <ul><li>Pipeline stages for checkout, build, scan, push and deploy.</li><li>Gitleaks secret detection and Trivy image scanning.</li><li>Docker Hub image publishing and health checks.</li><li>Prometheus, Grafana and cAdvisor via Docker Compose.</li></ul>
         <div class="tags"><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Trivy</span><span class="tag">Gitleaks</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
-      </article>
-      <article class="project">
-        <div class="project-top"><span class="project-index">03 / INFRASTRUCTURE AS CODE</span><a class="project-link" href="https://github.com/n00shy/terraform-modules" target="_blank" rel="noopener noreferrer">Modules ↗</a></div>
-        <h3>Terraform Infrastructure</h3>
-        <p>A collection of reusable Terraform modules and workspace-based environment management for provisioning cloud infrastructure on Civo.</p>
-        <ul><li>Reusable network, firewall and compute modules.</li><li>Separate dev and prod environments using workspaces.</li><li>S3-compatible remote state on Civo Object Store.</li><li>GitHub Actions validation and planning workflow.</li></ul>
-        <div class="tags"><span class="tag">Terraform</span><span class="tag">Civo</span><span class="tag">Workspaces</span><span class="tag">GitHub Actions</span></div>
       </article>
       <article class="project">
         <div class="project-top"><span class="project-index">04 / KUBERNETES</span><a class="project-link" href="https://github.com/n00shy/cloudops-dashboard" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
@@ -146,11 +146,11 @@
         <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div>
       </article>
       <article class="project">
-        <div class="project-top"><span class="project-index">05 / SECURE DELIVERY ON AWS</span><a class="project-link" href="https://github.com/n00shy/secret-portal" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
-        <h3>secret-portal</h3>
-        <p>A portal for passing short-lived secrets between employees. Tokens are encrypted in Redis, expire after 24 hours and are deleted the moment they are opened. Deployed to AWS with Terraform and GitHub Actions.</p>
-        <ul><li>FastAPI backend and React/TypeScript frontend; admin sign-in with password plus TOTP.</li><li>CI with tests, Gitleaks and a Trivy gate, publishing multi-arch images to GHCR.</li><li>Terraform applied from GitHub Actions using OIDC roles, with manual approval for production.</li><li>Runs on a single EC2 Graviton node with k3s, Traefik and Let's Encrypt TLS, default-deny NetworkPolicy, secrets in SSM Parameter Store, daily EBS snapshots and no SSH.</li><li>Prometheus and Grafana monitoring is the planned next phase.</li></ul>
-        <div class="tags"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">k3s</span><span class="tag">GitHub Actions</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+        <div class="project-top"><span class="project-index">05 / INFRASTRUCTURE AS CODE</span><a class="project-link" href="https://github.com/n00shy/terraform-modules" target="_blank" rel="noopener noreferrer">Modules ↗</a></div>
+        <h3>Terraform Infrastructure</h3>
+        <p>A collection of reusable Terraform modules and workspace-based environment management for provisioning cloud infrastructure on Civo.</p>
+        <ul><li>Reusable network, firewall and compute modules.</li><li>Separate dev and prod environments using workspaces.</li><li>S3-compatible remote state on Civo Object Store.</li><li>GitHub Actions validation and planning workflow.</li></ul>
+        <div class="tags"><span class="tag">Terraform</span><span class="tag">Civo</span><span class="tag">Workspaces</span><span class="tag">GitHub Actions</span></div>
       </article>
     </div>
   </div></section>
@@ -231,34 +231,34 @@
       '#skills .skill-group:nth-child(7) h3':'Linux والشبكات',
       '#skills .skill-group:nth-child(8) h3':'قواعد البيانات',
       '#skills .skill-group:nth-child(9) h3':'البرمجة النصية وإدارة الإصدارات',
-      '#projects .project:nth-child(1) .project-index':'01 / البنية التحتية السحابية',
-      '#projects .project:nth-child(2) .project-index':'02 / CI/CD وDevSecOps',
-      '#projects .project:nth-child(3) .project-index':'03 / البنية التحتية ككود',
+      '#projects .project:nth-child(2) .project-index':'02 / البنية التحتية السحابية',
+      '#projects .project:nth-child(3) .project-index':'03 / CI/CD وDevSecOps',
+      '#projects .project:nth-child(5) .project-index':'05 / البنية التحتية ككود',
       '#projects .project:nth-child(4) .project-index':'04 / Kubernetes',
       '#projects .section-head .eyebrow':'03 / أعمال مختارة',
       '#projects .section-head h2':'المشاريع',
       '#projects .section-head p:last-child':'مشاريع عملية توضح أتمتة البنية التحتية وتسليم التطبيقات وتشغيلها. يتم توضيح حالة كل مشروع كمنفذ أو قيد التطوير عند الحاجة.',
-      '#projects .project:nth-child(1) .project-link':'عرض المستودع ↗',
-      '#projects .project:nth-child(1) h3':'FullCycle-DevOps',
-      '#projects .project:nth-child(1) > p':'مشروع متكامل لتطبيق ثلاثي الطبقات وبنية AWS، تم تجهيزها باستخدام Terraform ونشرها على مجموعة Amazon EKS مُدارة. يستخدم التطبيق React للواجهة وSpring Boot للخلفية وقاعدة بيانات PostgreSQL.',
-      '#projects .project:nth-child(1) ul':'<li>تجهيز شبكات AWS وEKS وIAM وRDS باستخدام Terraform بوحدات معيارية.</li><li>بناء التطبيق واختباره محلياً باستخدام Docker Compose.</li><li>نشر الواجهة والخلفية على EKS باستخدام Kubernetes Deployments وServices وConfigMaps وSecrets وموارد Ingress/Load Balancer.</li><li>تشخيص وإصلاح مشاكل إعدادات النشر، بما فيها عدم تطابق إعدادات قاعدة البيانات وConfigMap، ومعالجة اعتماديات AWS Load Balancer أثناء تنظيف البنية التحتية.</li><li>أتمتة CI/CD وGitOps باستخدام Argo CD والمراقبة مراحل مخطط تنفيذها لاحقاً.</li>',
       '#projects .project:nth-child(2) .project-link':'عرض المستودع ↗',
-      '#projects .project:nth-child(2) h3':'FlowOps',
-      '#projects .project:nth-child(2) > p':'مسار تسليم مبني على Jenkins لتطبيق يعمل داخل حاويات، يجمع بين مراحل البناء والنشر وفحص الأمان وخدمات المراقبة.',
-      '#projects .project:nth-child(2) ul':'<li>مراحل Pipeline تشمل checkout وbuild وscan وpush وdeploy.</li><li>اكتشاف الأسرار باستخدام Gitleaks وفحص الصور باستخدام Trivy.</li><li>نشر صور Docker على Docker Hub وإجراء فحوصات الصحة.</li><li>تشغيل Prometheus وGrafana وcAdvisor عبر Docker Compose.</li>',
-      '#projects .project:nth-child(3) .project-link':'الوحدات ↗',
-      '#projects .project:nth-child(3) h3':'Terraform Infrastructure',
-      '#projects .project:nth-child(3) > p':'مجموعة من وحدات Terraform القابلة لإعادة الاستخدام وإدارة البيئات باستخدام Workspaces لتجهيز البنية التحتية السحابية على Civo.',
-      '#projects .project:nth-child(3) ul':'<li>وحدات قابلة لإعادة الاستخدام للشبكات والجدار الناري والحوسبة.</li><li>فصل بيئتي dev وprod باستخدام Workspaces.</li><li>تخزين الحالة عن بُعد المتوافق مع S3 على Civo Object Store.</li><li>التحقق والتخطيط عبر GitHub Actions.</li>',
+      '#projects .project:nth-child(2) h3':'FullCycle-DevOps',
+      '#projects .project:nth-child(2) > p':'مشروع متكامل لتطبيق ثلاثي الطبقات وبنية AWS، تم تجهيزها باستخدام Terraform ونشرها على مجموعة Amazon EKS مُدارة. يستخدم التطبيق React للواجهة وSpring Boot للخلفية وقاعدة بيانات PostgreSQL.',
+      '#projects .project:nth-child(2) ul':'<li>تجهيز شبكات AWS وEKS وIAM وRDS باستخدام Terraform بوحدات معيارية.</li><li>بناء التطبيق واختباره محلياً باستخدام Docker Compose.</li><li>نشر الواجهة والخلفية على EKS باستخدام Kubernetes Deployments وServices وConfigMaps وSecrets وموارد Ingress/Load Balancer.</li><li>تشخيص وإصلاح مشاكل إعدادات النشر، بما فيها عدم تطابق إعدادات قاعدة البيانات وConfigMap، ومعالجة اعتماديات AWS Load Balancer أثناء تنظيف البنية التحتية.</li><li>أتمتة CI/CD وGitOps باستخدام Argo CD والمراقبة مراحل مخطط تنفيذها لاحقاً.</li>',
+      '#projects .project:nth-child(3) .project-link':'عرض المستودع ↗',
+      '#projects .project:nth-child(3) h3':'FlowOps',
+      '#projects .project:nth-child(3) > p':'مسار تسليم مبني على Jenkins لتطبيق يعمل داخل حاويات، يجمع بين مراحل البناء والنشر وفحص الأمان وخدمات المراقبة.',
+      '#projects .project:nth-child(3) ul':'<li>مراحل Pipeline تشمل checkout وbuild وscan وpush وdeploy.</li><li>اكتشاف الأسرار باستخدام Gitleaks وفحص الصور باستخدام Trivy.</li><li>نشر صور Docker على Docker Hub وإجراء فحوصات الصحة.</li><li>تشغيل Prometheus وGrafana وcAdvisor عبر Docker Compose.</li>',
+      '#projects .project:nth-child(5) .project-link':'الوحدات ↗',
+      '#projects .project:nth-child(5) h3':'Terraform Infrastructure',
+      '#projects .project:nth-child(5) > p':'مجموعة من وحدات Terraform القابلة لإعادة الاستخدام وإدارة البيئات باستخدام Workspaces لتجهيز البنية التحتية السحابية على Civo.',
+      '#projects .project:nth-child(5) ul':'<li>وحدات قابلة لإعادة الاستخدام للشبكات والجدار الناري والحوسبة.</li><li>فصل بيئتي dev وprod باستخدام Workspaces.</li><li>تخزين الحالة عن بُعد المتوافق مع S3 على Civo Object Store.</li><li>التحقق والتخطيط عبر GitHub Actions.</li>',
       '#projects .project:nth-child(4) .project-link':'عرض المستودع ↗',
       '#projects .project:nth-child(4) h3':'CloudOps Dashboard',
       '#projects .project:nth-child(4) > p':'تطبيق لوحة تحكم يعمل داخل حاويات، مع موارد نشر Kubernetes وسير عمل آلي لنشر الصور.',
       '#projects .project:nth-child(4) ul':'<li>واجهة React وخلفية Spring Boot وقاعدة PostgreSQL.</li><li>Kubernetes Deployments وServices وConfigMap وIngress.</li><li>مسار GitHub Actions لنشر صور Docker.</li><li>تنظيم أحمال التطبيق داخل Namespace مخصص.</li>',
-      '#projects .project:nth-child(5) .project-index':'05 / تسليم آمن على AWS',
-      '#projects .project:nth-child(5) .project-link':'عرض المستودع ↗',
-      '#projects .project:nth-child(5) h3':'secret-portal',
-      '#projects .project:nth-child(5) > p':'بوابة لتمرير أسرار قصيرة العمر بين الموظفين. تُشفَّر الرموز في Redis وتنتهي بعد 24 ساعة وتُحذف فور فتحها. تم نشرها على AWS باستخدام Terraform وGitHub Actions.',
-      '#projects .project:nth-child(5) ul':'<li>خلفية FastAPI وواجهة React/TypeScript؛ دخول المسؤول بكلمة مرور مع رمز TOTP.</li><li>مسار CI يشمل الاختبارات وGitleaks وبوابة Trivy مع نشر صور متعددة المعماريات على GHCR.</li><li>تطبيق Terraform من GitHub Actions باستخدام أدوار OIDC مع موافقة يدوية للإنتاج.</li><li>يعمل على عقدة EC2 Graviton واحدة مع k3s وTraefik وشهادات TLS من Let\'s Encrypt، وNetworkPolicy بمنع افتراضي، والأسرار في SSM Parameter Store، ولقطات EBS يومية، بدون SSH.</li><li>مراقبة Prometheus وGrafana هي المرحلة التالية المخطط لها.</li>',
+      '#projects .project:nth-child(1) .project-index':'01 / تسليم آمن على AWS',
+      '#projects .project:nth-child(1) .project-link':'عرض المستودع ↗',
+      '#projects .project:nth-child(1) h3':'secret-portal',
+      '#projects .project:nth-child(1) > p':'بوابة لتمرير أسرار قصيرة العمر بين الموظفين. تُشفَّر الرموز في Redis وتنتهي بعد 24 ساعة وتُحذف فور فتحها. تم نشرها على AWS باستخدام Terraform وGitHub Actions.',
+      '#projects .project:nth-child(1) ul':'<li>خلفية FastAPI وواجهة React/TypeScript؛ دخول المسؤول بكلمة مرور مع رمز TOTP.</li><li>مسار CI يشمل الاختبارات وGitleaks وبوابة Trivy مع نشر صور متعددة المعماريات على GHCR.</li><li>تطبيق Terraform من GitHub Actions باستخدام أدوار OIDC مع موافقة يدوية للإنتاج.</li><li>يعمل على عقدة EC2 Graviton واحدة مع k3s وTraefik وشهادات TLS من Let\'s Encrypt، وNetworkPolicy بمنع افتراضي، والأسرار في SSM Parameter Store، ولقطات EBS يومية، بدون SSH.</li><li>مراقبة Prometheus وGrafana هي المرحلة التالية المخطط لها.</li>',
       '#credentials .section-head .eyebrow':'04 / الاعتمادات',
       '#credentials .section-head h2':'الشهادات والتدريب',
       '#credentials .section-head p:last-child':'الشهادات المكتملة منفصلة عن التدريب والتحضير للامتحانات.',
