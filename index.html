@@ -145,6 +145,13 @@
         <ul><li>React frontend, Spring Boot backend and PostgreSQL.</li><li>Kubernetes Deployments, Services, ConfigMap and Ingress.</li><li>GitHub Actions workflow for Docker image publishing.</li><li>Application workloads organized in a dedicated namespace.</li></ul>
         <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div>
       </article>
+      <article class="project">
+        <div class="project-top"><span class="project-index">05 / SECURE DELIVERY ON AWS</span><a class="project-link" href="https://github.com/n00shy/secret-portal" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
+        <h3>secret-portal</h3>
+        <p>A portal for passing short-lived secrets between employees. Tokens are encrypted in Redis, expire after 24 hours and are deleted the moment they are opened. Deployed to AWS with Terraform and GitHub Actions.</p>
+        <ul><li>FastAPI backend and React/TypeScript frontend; admin sign-in with password plus TOTP.</li><li>CI with tests, Gitleaks and a Trivy gate, publishing multi-arch images to GHCR.</li><li>Terraform applied from GitHub Actions using OIDC roles, with manual approval for production.</li><li>Runs on a single EC2 Graviton node with k3s, Traefik and Let's Encrypt TLS, default-deny NetworkPolicy, secrets in SSM Parameter Store, daily EBS snapshots and no SSH.</li><li>Prometheus and Grafana monitoring is the planned next phase.</li></ul>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">k3s</span><span class="tag">GitHub Actions</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+      </article>
     </div>
   </div></section>
 
@@ -247,6 +254,11 @@
       '#projects .project:nth-child(4) h3':'CloudOps Dashboard',
       '#projects .project:nth-child(4) > p':'تطبيق لوحة تحكم يعمل داخل حاويات، مع موارد نشر Kubernetes وسير عمل آلي لنشر الصور.',
       '#projects .project:nth-child(4) ul':'<li>واجهة React وخلفية Spring Boot وقاعدة PostgreSQL.</li><li>Kubernetes Deployments وServices وConfigMap وIngress.</li><li>مسار GitHub Actions لنشر صور Docker.</li><li>تنظيم أحمال التطبيق داخل Namespace مخصص.</li>',
+      '#projects .project:nth-child(5) .project-index':'05 / تسليم آمن على AWS',
+      '#projects .project:nth-child(5) .project-link':'عرض المستودع ↗',
+      '#projects .project:nth-child(5) h3':'secret-portal',
+      '#projects .project:nth-child(5) > p':'بوابة لتمرير أسرار قصيرة العمر بين الموظفين. تُشفَّر الرموز في Redis وتنتهي بعد 24 ساعة وتُحذف فور فتحها. تم نشرها على AWS باستخدام Terraform وGitHub Actions.',
+      '#projects .project:nth-child(5) ul':'<li>خلفية FastAPI وواجهة React/TypeScript؛ دخول المسؤول بكلمة مرور مع رمز TOTP.</li><li>مسار CI يشمل الاختبارات وGitleaks وبوابة Trivy مع نشر صور متعددة المعماريات على GHCR.</li><li>تطبيق Terraform من GitHub Actions باستخدام أدوار OIDC مع موافقة يدوية للإنتاج.</li><li>يعمل على عقدة EC2 Graviton واحدة مع k3s وTraefik وشهادات TLS من Let\'s Encrypt، وNetworkPolicy بمنع افتراضي، والأسرار في SSM Parameter Store، ولقطات EBS يومية، بدون SSH.</li><li>مراقبة Prometheus وGrafana هي المرحلة التالية المخطط لها.</li>',
       '#credentials .section-head .eyebrow':'04 / الاعتمادات',
       '#credentials .section-head h2':'الشهادات والتدريب',
       '#credentials .section-head p:last-child':'الشهادات المكتملة منفصلة عن التدريب والتحضير للامتحانات.',
